@@ -1,0 +1,5 @@
+dependencies:
+  espressif/iperf-cmd:
+    version: ~0.1.3
+  morsemicro/halow:
+    version: ^2.11.2-esp32-2

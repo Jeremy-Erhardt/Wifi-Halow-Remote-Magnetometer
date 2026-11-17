@@ -1,0 +1,5 @@
+CREATE "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/morselib/libmorse.a"
+    ADDLIB "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/morselib/liblibmorse.a"
+    ADDLIB "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/hostap/libmmhostap.a"
+    SAVE
+    END

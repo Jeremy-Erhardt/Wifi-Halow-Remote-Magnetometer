@@ -1,0 +1,14 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=1 C:\Computer-Software\ap_sta_connection_sta
+-- Component directory C:/esp/v5.5.6/esp-idf/components/esp_blockdev does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- ccache will be used for faster recompilation
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Processing 1 dependencies:
+NOTICE: [1/1] idf (5.5.6)
+NOTICE: Dependencies lock doesn't exist, solving dependencies.
+...NOTICE: Updating lock file at C:\Computer-Software\ap_sta_connection_sta\dependencies.lock
+NOTICE: Processing 2 dependencies:
+NOTICE: [1/2] morsemicro/halow (2.11.2-esp32-2)
+-- Configuring incomplete, errors occurred!
