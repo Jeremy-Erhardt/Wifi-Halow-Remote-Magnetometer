@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "sta_connect",
-    "project_version":    "401996b",
+    "project_version":    "19927cf-dirty",
     "project_path":       "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway",
     "idf_path":           "C:/esp/v5.5.6/esp-idf",
     "build_dir":          "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build",

@@ -166,6 +166,7 @@ $<TARGET_FILE:mmpktmem>
 $<TARGET_FILE:mmutils>
 $<TARGET_FILE:morselib>
 $<TARGET_FILE:shims>
+$<TARGET_FILE:morsefirmware>
 $<TARGET_FILE:regdb>
 $<TARGET_FILE:idf::main>
 $<TARGET_FILE:__idf_morsemicro__halow>

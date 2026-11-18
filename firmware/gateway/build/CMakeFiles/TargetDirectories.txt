@@ -875,14 +875,13 @@ C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/buil
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/CMakeFiles/install.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/CMakeFiles/install/local.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/CMakeFiles/install/strip.dir
-C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/mm_fw_config_error.dir
+C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/morsefirmware.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/edit_cache.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/rebuild_cache.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/list_install_components.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/install.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/install/local.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/firmware/CMakeFiles/install/strip.dir
-C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/shims/CMakeFiles/mm_pin_config_error.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/shims/CMakeFiles/shims.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/shims/CMakeFiles/edit_cache.dir
 C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/build/esp-idf/morsemicro__halow/components/shims/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,3 @@
+Command: ninja flash
+warning: the value '' is invalid for S1G_CHANNEL (defined at C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/main/Kconfig.projbuild:15), which has type int -- assignment ignored
+warning: the value '' is invalid for S1G_OPCLASS (defined at C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/gateway/main/Kconfig.projbuild:18), which has type int -- assignment ignored
