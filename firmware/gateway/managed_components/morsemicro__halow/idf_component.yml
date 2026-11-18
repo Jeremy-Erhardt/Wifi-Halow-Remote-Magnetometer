@@ -1,0 +1,13 @@
+dependencies:
+  idf: '>=5.4.4,<6.0'
+description: Morse Micro HaLow WLAN component for esp32
+discussion: https://community.morsemicro.com/latest
+issues: https://github.com/MorseMicro/esp-halow/issues
+license: Apache-2.0
+repository: https://github.com/MorseMicro/esp-halow.git
+tags:
+- wifi
+- networking
+- halow
+url: https://github.com/morsemicro/
+version: 2.11.2-esp32-2
