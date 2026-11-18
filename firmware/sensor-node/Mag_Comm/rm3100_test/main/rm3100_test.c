@@ -2,79 +2,76 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <inttypes.h>
-#include "esp_check.h"
+#include <stddef.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 #include "esp_err.h"
+#include "esp_check.h"
 #include "esp_log.h"
 #include "driver/i2c_master.h"
 
 // ========================================
-// XIAO ESP32S3 I2C PINS
-// Standalone test: HaLow HAT disconnected
+// I2C BUS CONFIGURATION
 // ========================================
 
-#define I2C_SDA_GPIO       5
-#define I2C_SCL_GPIO       6
-#define I2C_PORT           I2C_NUM_0
-#define I2C_CLOCK_HZ       100000
+#define I2C_SDA_GPIO        5
+#define I2C_SCL_GPIO        6
+#define I2C_PORT            I2C_NUM_0
+#define I2C_CLOCK_HZ        100000
+#define I2C_TIMEOUT_MS      1000
 
 // ========================================
 // RM3100 CONFIGURATION
 // ========================================
 
-#define RM3100_ADDR        0x20
+#define RM3100_ADDR         0x20
 
-#define REG_CMM            0x01
-#define REG_CCX            0x04
-#define REG_TMRC           0x0B
-#define REG_MX             0x24
-#define REG_STATUS         0x34
-#define REG_REVID          0x36
+#define RM3100_REG_CMM      0x01
+#define RM3100_REG_CCX      0x04
+#define RM3100_REG_TMRC     0x0B
+#define RM3100_REG_MX       0x24
+#define RM3100_REG_STATUS   0x34
+#define RM3100_REG_REVID    0x36
 
-#define RM3100_CYCLE_COUNT 200
-#define RM3100_RATE        0x98  // Approximately 9 Hz
-#define RM3100_CMM_XYZ     0x79
-
-#define I2C_TIMEOUT_MS     1000
-
-static const char *TAG = "RM3100";
-
-static i2c_master_bus_handle_t i2c_bus;
-static i2c_master_dev_handle_t rm3100;
-
+#define RM3100_CYCLE_COUNT  200
+#define RM3100_RATE         0x98
+#define RM3100_CMM_XYZ      0x79
 
 // ========================================
 // MCP9808 CONFIGURATION
 // ========================================
 
-#define MCP9808_ADDR       0x18
+#define MCP9808_ADDR          0x18
 
-#define REG_TEMP           0x00
-#define REG_CONFIG         0x01
-#define REG_TLIMIT         0x02
-#define REG_TCRIT          0x03
+#define MCP9808_REG_CONFIG    0x01
+#define MCP9808_REG_TEMP      0x05
+#define MCP9808_REG_MANUF_ID  0x06
+#define MCP9808_REG_DEVICE_ID 0x07
+#define MCP9808_REG_RES       0x08
 
-#define I2C_TIMEOUT_MS     1000
+#define MCP9808_MANUF_ID      0x0054
+#define MCP9808_RESOLUTION    0x03
 
-static const char *TAG = "MCP9808";
+// ========================================
+// LOGGING TAGS
+// ========================================
 
-static i2c_master_bus_handle_t i2c_bus;
-static i2c_master_dev_handle_t mcp9808;
+static const char *MAIN_TAG = "SENSORS";
+static const char *RM_TAG   = "RM3100";
+static const char *MCP_TAG  = "MCP9808";
 
-
-
-
-#define I2C_TIMEOUT_MS     1000
-
-static const char *TAG = "RM3100";
+// ========================================
+// I2C HANDLES
+// ========================================
 
 static i2c_master_bus_handle_t i2c_bus;
 static i2c_master_dev_handle_t rm3100;
+static i2c_master_dev_handle_t mcp9808;
+
 // ========================================
-// INITIALIZE I2C
+// INITIALIZE I2C BUS
 // ========================================
 
 static void init_i2c(void)
@@ -92,12 +89,23 @@ static void init_i2c(void)
         i2c_new_master_bus(&bus_config, &i2c_bus)
     );
 
-    i2c_device_config_t rm3100_device_config = {
+    // RM3100 device configuration
+    i2c_device_config_t rm3100_config = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = RM3100_ADDR,
         .scl_speed_hz = I2C_CLOCK_HZ,
     };
-    i2c_device_config_t mcp9808_device_config = {
+
+    ESP_ERROR_CHECK(
+        i2c_master_bus_add_device(
+            i2c_bus,
+            &rm3100_config,
+            &rm3100
+        )
+    );
+
+    // MCP9808 device configuration
+    i2c_device_config_t mcp9808_config = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = MCP9808_ADDR,
         .scl_speed_hz = I2C_CLOCK_HZ,
@@ -106,34 +114,32 @@ static void init_i2c(void)
     ESP_ERROR_CHECK(
         i2c_master_bus_add_device(
             i2c_bus,
-            &rm3100_device_config,
-            &rm3100
-        )
-    );
-
-    ESP_ERROR_CHECK(
-        i2c_master_bus_add_device(
-            i2c_bus,
-            &mcp9808_device_config,
+            &mcp9808_config,
             &mcp9808
         )
     );
 
-    ESP_LOGI(TAG, "I2C initialized");
+    ESP_LOGI(MAIN_TAG, "I2C bus initialized");
+    ESP_LOGI(MAIN_TAG, "SDA: GPIO%d", I2C_SDA_GPIO);
+    ESP_LOGI(MAIN_TAG, "SCL: GPIO%d", I2C_SCL_GPIO);
 }
 
 // ========================================
-// WRITE RM3100 REGISTER
+// GENERIC I2C REGISTER WRITE
 // ========================================
 
-static esp_err_t rm3100_write(
+static esp_err_t i2c_write_register(
+    i2c_master_dev_handle_t device,
     uint8_t reg,
     uint8_t value)
 {
-    uint8_t data[2] = {reg, value};
+    uint8_t data[2] = {
+        reg,
+        value
+    };
 
     return i2c_master_transmit(
-        rm3100,
+        device,
         data,
         sizeof(data),
         I2C_TIMEOUT_MS
@@ -141,55 +147,17 @@ static esp_err_t rm3100_write(
 }
 
 // ========================================
-// READ RM3100 REGISTERS
+// GENERIC I2C REGISTER READ
 // ========================================
 
-static esp_err_t rm3100_read(
+static esp_err_t i2c_read_register(
+    i2c_master_dev_handle_t device,
     uint8_t reg,
     uint8_t *data,
     size_t length)
 {
     return i2c_master_transmit_receive(
-        rm3100,
-        &reg,
-        1,
-        data,
-        length,
-        I2C_TIMEOUT_MS
-    );
-}
-
-
-
-// ========================================
-// WRITE MCP9808 REGISTER
-// ========================================
-
-static esp_err_t mcp9808_write(
-    uint8_t reg,
-    uint8_t value)
-{
-    uint8_t data[2] = {reg, value};
-
-    return i2c_master_transmit(
-        mcp9808,
-        data,
-        sizeof(data),
-        I2C_TIMEOUT_MS
-    );
-}
-
-// ========================================
-// READ MCP9808 REGISTERS
-// ========================================
-
-static esp_err_t mcp9808_read(
-    uint8_t reg,
-    uint8_t *data,
-    size_t length)
-{
-    return i2c_master_transmit_receive(
-        mcp9808,
+        device,
         &reg,
         1,
         data,
@@ -199,16 +167,18 @@ static esp_err_t mcp9808_read(
 }
 
 // ========================================
-// CONVERT SIGNED 24-BIT TO 32-BIT
+// CONVERT SIGNED 24-BIT DATA
 // ========================================
 
-static int32_t convert_24bit(const uint8_t *data)
+static int32_t convert_24bit(
+    const uint8_t *data)
 {
     uint32_t value =
         ((uint32_t)data[0] << 16) |
         ((uint32_t)data[1] << 8) |
         (uint32_t)data[2];
 
+    // Sign extension
     if (value & 0x800000) {
         value |= 0xFF000000;
     }
@@ -217,38 +187,48 @@ static int32_t convert_24bit(const uint8_t *data)
 }
 
 // ========================================
-// CONFIGURE RM3100
+// INITIALIZE RM3100
 // ========================================
 
 static esp_err_t init_rm3100(void)
 {
     uint8_t revision = 0;
 
-    // Confirm sensor responds
-    esp_err_t err = rm3100_read(
-        REG_REVID, &revision, 1
-    );
-
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG,
-                 "RM3100 not responding: %s",
-                 esp_err_to_name(err));
-        return err;
-    }
-    ESP_LOGI(TAG,"RM3100 responding, revision: 0x%02X",revision);
-
-    // Stop continuous measurements
+    // Read revision ID
     ESP_RETURN_ON_ERROR(
-        rm3100_write(REG_CMM, 0x00),
-        TAG, "Failed to stop CMM"
+        i2c_read_register(
+            rm3100,
+            RM3100_REG_REVID,
+            &revision,
+            1
+        ),
+        RM_TAG,
+        "Failed to read revision"
     );
 
-    // Set cycle counts for X, Y, Z to 200
+    ESP_LOGI(
+        RM_TAG,
+        "Revision: 0x%02X",
+        revision
+    );
+
+    // Disable continuous measurement
+    ESP_RETURN_ON_ERROR(
+        i2c_write_register(
+            rm3100,
+            RM3100_REG_CMM,
+            0x00
+        ),
+        RM_TAG,
+        "Failed to disable CMM"
+    );
+
+    // Set X, Y, Z cycle counts to 200
     uint8_t cycle_config[] = {
-        REG_CCX,
-        0x00, 0xC8,  // X = 200
-        0x00, 0xC8,  // Y = 200
-        0x00, 0xC8   // Z = 200
+        RM3100_REG_CCX,
+        0x00, 0xC8,
+        0x00, 0xC8,
+        0x00, 0xC8
     };
 
     ESP_RETURN_ON_ERROR(
@@ -258,64 +238,139 @@ static esp_err_t init_rm3100(void)
             sizeof(cycle_config),
             I2C_TIMEOUT_MS
         ),
-        TAG, "Failed to set cycle counts"
+        RM_TAG,
+        "Failed to configure cycle counts"
     );
 
-    // Configure continuous measurement rate
+    // Set measurement rate
     ESP_RETURN_ON_ERROR(
-        rm3100_write(REG_TMRC, RM3100_RATE),
-        TAG, "Failed to set measurement rate"
+        i2c_write_register(
+            rm3100,
+            RM3100_REG_TMRC,
+            RM3100_RATE
+        ),
+        RM_TAG,
+        "Failed to configure measurement rate"
     );
 
-    // Start continuous measurements, XYZ
+    // Enable continuous XYZ measurements
     ESP_RETURN_ON_ERROR(
-        rm3100_write(REG_CMM, RM3100_CMM_XYZ),
-        TAG, "Failed to start CMM"
+        i2c_write_register(
+            rm3100,
+            RM3100_REG_CMM,
+            RM3100_CMM_XYZ
+        ),
+        RM_TAG,
+        "Failed to enable continuous mode"
     );
 
-    ESP_LOGI(TAG,
-             "RM3100 configured: XYZ, ~9 Hz");
+    ESP_LOGI(
+        RM_TAG,
+        "Configured: XYZ, cycle count 200"
+    );
 
     return ESP_OK;
 }
 
-/ ========================================
-// CONFIGURE MCP9808
+// ========================================
+// INITIALIZE MCP9808
 // ========================================
 
 static esp_err_t init_mcp9808(void)
 {
-    uint8_t revision = 0;
+    uint8_t manufacturer[2];
 
-    // Confirm sensor responds
-    esp_err_t err = mcp9808_read(
-        REG_REVID, &revision, 1
+    // Read manufacturer ID
+    ESP_RETURN_ON_ERROR(
+        i2c_read_register(
+            mcp9808,
+            MCP9808_REG_MANUF_ID,
+            manufacturer,
+            2
+        ),
+        MCP_TAG,
+        "Failed to read manufacturer ID"
     );
 
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG,
-                 "MCP9808 not responding: %s",
-                 esp_err_to_name(err));
-        return err;
+    uint16_t manufacturer_id =
+        ((uint16_t)manufacturer[0] << 8) |
+        manufacturer[1];
+
+    ESP_LOGI(
+        MCP_TAG,
+        "Manufacturer ID: 0x%04X",
+        manufacturer_id
+    );
+
+    if (manufacturer_id != MCP9808_MANUF_ID) {
+        ESP_LOGE(
+            MCP_TAG,
+            "Invalid manufacturer ID"
+        );
+        return ESP_ERR_INVALID_RESPONSE;
     }
 
-    ESP_LOGI(TAG,
-             "MCP9808 responding, revision: 0x%02X",
-             revision);
+    // Read device ID and revision
+    uint8_t device_id[2];
 
+    ESP_RETURN_ON_ERROR(
+        i2c_read_register(
+            mcp9808,
+            MCP9808_REG_DEVICE_ID,
+            device_id,
+            2
+        ),
+        MCP_TAG,
+        "Failed to read device ID"
+    );
 
-    // Set cycle counts for X, Y, Z to 200
-    uint8_t cycle_config[] = {
-        REG_CCX,
-        0x00, 0xC8,  // X = 200
-        0x00, 0xC8,  // Y = 200
-        0x00, 0xC8   // Z = 200
+    ESP_LOGI(
+        MCP_TAG,
+        "Device ID: 0x%02X, Revision: 0x%02X",
+        device_id[0],
+        device_id[1]
+    );
+
+    // Normal operating mode
+    // MCP9808 configuration register is 16-bit
+    uint8_t config_data[] = {
+        MCP9808_REG_CONFIG,
+        0x00,
+        0x00
     };
 
+    ESP_RETURN_ON_ERROR(
+        i2c_master_transmit(
+            mcp9808,
+            config_data,
+            sizeof(config_data),
+            I2C_TIMEOUT_MS
+        ),
+        MCP_TAG,
+        "Failed to configure operating mode"
+    );
+
+    // Highest temperature resolution
+    ESP_RETURN_ON_ERROR(
+        i2c_write_register(
+            mcp9808,
+            MCP9808_REG_RES,
+            MCP9808_RESOLUTION
+        ),
+        MCP_TAG,
+        "Failed to set resolution"
+    );
+
+    ESP_LOGI(
+        MCP_TAG,
+        "Configured: 0.0625 C resolution"
+    );
+
+    return ESP_OK;
 }
 
 // ========================================
-// READ MAGNETIC FIELD
+// READ RM3100 MAGNETIC FIELD
 // ========================================
 
 static esp_err_t read_magnetic_field(
@@ -325,8 +380,9 @@ static esp_err_t read_magnetic_field(
 {
     uint8_t data[9];
 
-    esp_err_t err = rm3100_read(
-        REG_MX,
+    esp_err_t err = i2c_read_register(
+        rm3100,
+        RM3100_REG_MX,
         data,
         sizeof(data)
     );
@@ -343,74 +399,180 @@ static esp_err_t read_magnetic_field(
 }
 
 // ========================================
+// READ MCP9808 TEMPERATURE
+// ========================================
+
+static esp_err_t read_temperature(
+    float *temperature)
+{
+    uint8_t data[2];
+
+    esp_err_t err = i2c_read_register(
+        mcp9808,
+        MCP9808_REG_TEMP,
+        data,
+        2
+    );
+
+    if (err != ESP_OK) {
+        return err;
+    }
+
+    // Combine two bytes
+    uint16_t raw =
+        ((uint16_t)data[0] << 8) |
+        data[1];
+
+    // Remove alert flags
+    uint16_t temp_data = raw & 0x0FFF;
+
+    // Convert to degrees Celsius
+    float temp_c = temp_data * 0.0625f;
+
+    // Handle negative temperatures
+    if (raw & 0x1000) {
+        temp_c -= 256.0f;
+    }
+
+    *temperature = temp_c;
+
+    return ESP_OK;
+}
+
+// ========================================
 // MAIN APPLICATION
 // ========================================
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Starting I2C test");
+    ESP_LOGI(
+        MAIN_TAG,
+        "Starting RM3100 + MCP9808 test"
+    );
+
+    // Initialize shared I2C bus
     init_i2c();
-    ESP_LOGI(TAG, "Starting RM3100 test");
-    // Check that sensor acknowledges address
-    esp_err_t rm3100_err = i2c_master_probe(
+
+    // Check RM3100
+    esp_err_t err = i2c_master_probe(
         i2c_bus,
         RM3100_ADDR,
         I2C_TIMEOUT_MS
     );
 
-    if (rm3100_err != ESP_OK) {
-        ESP_LOGE(TAG,
-                 "No device found at 0x%02X",
-                 RM3100_ADDR);
+    if (err != ESP_OK) {
+        ESP_LOGE(
+            RM_TAG,
+            "Sensor not detected at 0x%02X",
+            RM3100_ADDR
+        );
         return;
     }
 
-    ESP_LOGI(TAG, "Device detected at 0x20");
-
-    esp_err_t err = init_rm3100();
+    // Check MCP9808
+    err = i2c_master_probe(
+        i2c_bus,
+        MCP9808_ADDR,
+        I2C_TIMEOUT_MS
+    );
 
     if (err != ESP_OK) {
-        ESP_LOGE(TAG, "RM3100 initialization failed");
+        ESP_LOGE(
+            MCP_TAG,
+            "Sensor not detected at 0x%02X",
+            MCP9808_ADDR
+        );
         return;
     }
 
+    ESP_LOGI(
+        MAIN_TAG,
+        "Both I2C sensors detected"
+    );
+
+    // Initialize sensors
+    ESP_ERROR_CHECK(init_rm3100());
+    ESP_ERROR_CHECK(init_mcp9808());
+
+    // Allow measurements to begin
+    vTaskDelay(pdMS_TO_TICKS(500));
+
+    // ====================================
+    // SENSOR READING LOOP
+    // ====================================
+
     while (1) {
+        int32_t x = 0;
+        int32_t y = 0;
+        int32_t z = 0;
+
+        float temperature = 0.0f;
+
+        // Read RM3100
         uint8_t status = 0;
 
-        err = rm3100_read(
-            REG_STATUS,
+        esp_err_t mag_err = i2c_read_register(
+            rm3100,
+            RM3100_REG_STATUS,
             &status,
             1
         );
 
-        if (err == ESP_OK && (status & 0x80)) {
-            int32_t x, y, z;
-
-            err = read_magnetic_field(
-                &x, &y, &z
+        if (mag_err == ESP_OK && (status & 0x80)) {
+            mag_err = read_magnetic_field(
+                &x,
+                &y,
+                &z
             );
 
-            if (err == ESP_OK) {
-                ESP_LOGI(TAG,
+            if (mag_err == ESP_OK) {
+                ESP_LOGI(
+                    RM_TAG,
                     "X: %" PRId32
                     " | Y: %" PRId32
                     " | Z: %" PRId32,
                     x, y, z
                 );
             } else {
-                ESP_LOGE(TAG,
+                ESP_LOGE(
+                    RM_TAG,
                     "Measurement read failed: %s",
-                    esp_err_to_name(err));
+                    esp_err_to_name(mag_err)
+                );
             }
-        } else if (err != ESP_OK) {
-            ESP_LOGE(TAG,
+        } else if (mag_err != ESP_OK) {
+            ESP_LOGE(
+                RM_TAG,
                 "Status read failed: %s",
-                esp_err_to_name(err));
+                esp_err_to_name(mag_err)
+            );
         } else {
-            ESP_LOGW(TAG, "No new measurement ready");
+            ESP_LOGW(
+                RM_TAG,
+                "No new magnetic measurement"
+            );
         }
 
-        // Print approximately once per second
+        // Read MCP9808
+        esp_err_t temp_err = read_temperature(
+            &temperature
+        );
+
+        if (temp_err == ESP_OK) {
+            ESP_LOGI(
+                MCP_TAG,
+                "Temperature: %.4f C",
+                temperature
+            );
+        } else {
+            ESP_LOGE(
+                MCP_TAG,
+                "Temperature read failed: %s",
+                esp_err_to_name(temp_err)
+            );
+        }
+
+        // Read sensors once per second
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
