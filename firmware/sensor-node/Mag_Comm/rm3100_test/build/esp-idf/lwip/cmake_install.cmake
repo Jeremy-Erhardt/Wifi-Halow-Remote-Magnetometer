@@ -1,4 +1,4 @@
-# Install script for directory: C:/esp/v5.5.6/esp-idf/components/lwip
+# Install script for directory: C:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

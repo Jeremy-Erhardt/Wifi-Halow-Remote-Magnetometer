@@ -1,4 +1,4 @@
-# Install script for directory: C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/main
+# Install script for directory: C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/main
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

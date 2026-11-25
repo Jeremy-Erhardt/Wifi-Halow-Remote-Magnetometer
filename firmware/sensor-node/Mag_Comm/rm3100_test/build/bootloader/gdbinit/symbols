@@ -17,4 +17,4 @@ set confirm off
 set confirm on
 
 # Load application symbols
-file C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader/bootloader.elf
+file C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader/bootloader.elf

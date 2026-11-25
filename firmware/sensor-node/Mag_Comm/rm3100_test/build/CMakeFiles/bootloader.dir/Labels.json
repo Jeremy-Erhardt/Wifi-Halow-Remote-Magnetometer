@@ -2,34 +2,34 @@
 	"sources" : 
 	[
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader-complete.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/CMakeFiles/bootloader-complete.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
 		},
 		{
-			"file" : "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+			"file" : "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
 		}
 	],
 	"target" : 

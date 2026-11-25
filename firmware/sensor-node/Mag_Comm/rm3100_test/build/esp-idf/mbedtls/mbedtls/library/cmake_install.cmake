@@ -1,4 +1,4 @@
-# Install script for directory: C:/esp/v5.5.6/esp-idf/components/mbedtls/mbedtls/library
+# Install script for directory: C:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/library
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -38,14 +38,14 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedcrypto.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedcrypto.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedx509.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedx509.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedtls.a")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE STATIC_LIBRARY FILES "C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/mbedtls/library/libmbedtls.a")
 endif()
 

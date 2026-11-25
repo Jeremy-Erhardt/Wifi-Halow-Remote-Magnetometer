@@ -1,0 +1,11 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5.6\tools/idf_monitor.py -p COM23 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\sensor-node\Mag_Comm\rm3100_test\build\rm3100_test.elf C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\sensor-node\Mag_Comm\rm3100_test\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5.6\tools\idf.py'
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM23 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM23 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+--- 0x40377e0a: esp_cpu_wait_for_intr at C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/cpu.c:64
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/Espressif/frameworks/esp-idf-v5.5.6/components/bootloader/subproject/main/bootloader_start.c:27
+--- ERROR: ClearCommError failed (PermissionError(13, 'The device does not recognize the command.', None, 22))
+--- Waiting for the device to reconnect.......
+

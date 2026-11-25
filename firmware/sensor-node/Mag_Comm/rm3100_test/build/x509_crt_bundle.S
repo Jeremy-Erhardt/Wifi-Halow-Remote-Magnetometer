@@ -1,4 +1,4 @@
-/* * Data converted from C:/Computer-Software/Github/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/x509_crt_bundle
+/* * Data converted from C:/Computer-Software/GitProject/Wifi-Halow-Remote-Magnetometer/firmware/sensor-node/Mag_Comm/rm3100_test/build/esp-idf/mbedtls/x509_crt_bundle
  */
 .data
 #if !defined (__APPLE__) && !defined (__linux__)

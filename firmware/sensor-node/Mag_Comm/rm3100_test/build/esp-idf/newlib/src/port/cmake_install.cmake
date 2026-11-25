@@ -1,4 +1,4 @@
-# Install script for directory: C:/esp/v5.5.6/esp-idf/components/newlib/src/port
+# Install script for directory: C:/Espressif/frameworks/esp-idf-v5.5.6/components/newlib/src/port
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

@@ -1,4 +1,4 @@
-# Install script for directory: C:/esp/v5.5.6/esp-idf/components/nvs_sec_provider
+# Install script for directory: C:/Espressif/frameworks/esp-idf-v5.5.6/components/nvs_sec_provider
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

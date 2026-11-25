@@ -1,4 +1,4 @@
-# Install script for directory: C:/esp/v5.5.6/esp-idf/components/mbedtls/mbedtls/pkgconfig
+# Install script for directory: C:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/pkgconfig
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
