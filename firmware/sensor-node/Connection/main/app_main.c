@@ -7,12 +7,10 @@
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "mmhalow.h"
-#include <unistd.h>
 #include "nvs_flash.h"
 
 #include <string.h>
 #include <sys/socket.h>
-#include <netdb.h>
 #include <arpa/inet.h>
 #include <unistd.h>
 
