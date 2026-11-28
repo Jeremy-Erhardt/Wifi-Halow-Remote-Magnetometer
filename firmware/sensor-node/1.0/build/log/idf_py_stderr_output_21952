@@ -1,0 +1,19 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5.6\tools/idf_monitor.py -p COM28 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\sensor-node\1.0\build\1.0.elf C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\sensor-node\1.0\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5.6\tools\idf.py'
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM28 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM28 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+--- 0x400490e9: usb_uart_device_rx_one_char in ROM
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/Espressif/frameworks/esp-idf-v5.5.6/components/bootloader/subproject/main/bootloader_start.c:27
+--- NOTE: To exit from IDF monitor please use "Ctrl+]". Alternatively, you can use Ctrl+T Ctrl+X to exit.
+
+Traceback (most recent call last):
+  File "C:\Espressif\frameworks\esp-idf-v5.5.6\tools/idf_monitor.py", line 11, in <module>
+    sys.exit(subprocess.run([sys.executable, '-m', 'esp_idf_monitor'] + sys.argv[1:]).returncode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "subprocess.py", line 550, in run
+  File "subprocess.py", line 1199, in communicate
+  File "subprocess.py", line 1262, in wait
+  File "subprocess.py", line 1543, in _wait
+KeyboardInterrupt

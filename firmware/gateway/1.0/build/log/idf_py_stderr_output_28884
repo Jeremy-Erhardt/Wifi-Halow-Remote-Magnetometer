@@ -1,0 +1,10 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5.6\tools/idf_monitor.py -p COM23 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\gateway\1.0\build\1.0.elf C:\Computer-Software\GitProject\Wifi-Halow-Remote-Magnetometer\firmware\gateway\1.0\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5.6\tools\idf.py'
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM23 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM23 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+--- 0x40377e0a: esp_crosscore_int_send at C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_system/crosscore_int.c:113
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/Espressif/frameworks/esp-idf-v5.5.6/components/bootloader/subproject/main/bootloader_start.c:27
+--- WARNING: Checksum mismatch between flashed and built applications. Checksum of built application is 169dd6bfa849733eacd3df6afd579636e9bb01b64d77c48d4ee4c939eea78efe
+
