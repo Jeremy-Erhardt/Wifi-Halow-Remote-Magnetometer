@@ -51,7 +51,7 @@ extern bool TEST_ACTIVE;
 
 /////////////////////////////////
 
-void init_devices(i2c_master_bus_handle_t i2c_bus);
+void init_sensor_devices(i2c_master_bus_handle_t i2c_bus);
 
 void read_sensors(
     int32_t *x,
