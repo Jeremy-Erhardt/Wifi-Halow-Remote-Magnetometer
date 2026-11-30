@@ -261,7 +261,7 @@ static esp_err_t init_mcp9808(void)
 
 
 
-void init_devices(i2c_master_bus_handle_t i2c_bus)
+void init_sensor_devices(i2c_master_bus_handle_t i2c_bus)
 {
 
     config_i2c(i2c_bus);

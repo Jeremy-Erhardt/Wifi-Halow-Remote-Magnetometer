@@ -6,7 +6,8 @@
 #include "sensor_grab.h"
 #include "halow.h"
 #include <unistd.h>
-
+#include "rtc_sync.h"
+#include <time.h>
 
 static char * convertDataToChar(int32_t x,int32_t y, int32_t z, float temperature)
 {
@@ -52,8 +53,15 @@ void app_main(void)
     int32_t z;
     float temperature;
     i2c_master_bus_handle_t i2c_bus = init_i2c();
-    init_devices(i2c_bus);
+    esp_err_t rtc_err = rtc_boot_sync(i2c_bus);
+
+if (rtc_err != ESP_OK)
+{
+    ESP_LOGE("MAIN", "RTC synchronization failed");
+}
+    init_sensor_devices(i2c_bus);
     halow_init();
+
 
     while(1)
     {
