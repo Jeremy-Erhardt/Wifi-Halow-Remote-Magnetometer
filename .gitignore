@@ -1,0 +1,9 @@
+# Generated ESP-IDF build folders
+build/
+
+# Previous ESP-IDF configuration backups
+sdkconfig.old
+
+# Python-generated files
+__pycache__/
+*.pyc
