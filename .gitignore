@@ -1,6 +1,6 @@
 # Generated ESP-IDF build folders
 build/
-
+testfirmware/
 # Previous ESP-IDF configuration backups
 sdkconfig.old
 

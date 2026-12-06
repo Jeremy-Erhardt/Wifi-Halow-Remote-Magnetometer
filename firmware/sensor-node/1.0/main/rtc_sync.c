@@ -84,13 +84,13 @@ esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle)
 
     if (err != ESP_OK)
         return err;
-
+    
     if (status & 0x80)
     {
         ESP_LOGE(TAG, "RTC time is invalid");
         //return ESP_ERR_INVALID_STATE;
     }
-
+    rtc_set_time();
     // Read all seven time registers
     uint8_t reg = 0x00;
     uint8_t data[7];
