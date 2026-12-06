@@ -1,6 +1,6 @@
 Wi-Fi HaLow Remote Magnetometer
  
-This is our computer engineering capstone project at the University of Scranton. We're building a remote sensor node that collects magnetic field and temperature readings and sends them to a gateway over Wi-Fi HaLow. The goal is to run the node outdoors on solar and battery power, where a wired connection or regular Wi-Fi would be difficult to use.
+This is a computer engineering capstone project at the University of Scranton. We're building a remote sensor node that collects magnetic field and temperature readings and sends them to a gateway over Wi-Fi HaLow. The goal is to run the node outdoors on solar and battery power, where a wired connection or regular Wi-Fi would be difficult to use.
 
 The project is still in progress. We've gotten the sensors reading and established communication between the two devices, with the gateway receiving the same values that the sensor node sends. Right now, we're working on timekeeping and reliability before moving into outdoor range and power testing.
 How it works
