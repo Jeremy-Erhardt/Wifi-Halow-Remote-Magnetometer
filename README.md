@@ -1,12 +1,13 @@
 Wi-Fi HaLow Remote Magnetometer
  
-This is a computer engineering capstone project at the University of Scranton. We're building a remote sensor node that collects magnetic field and temperature readings and sends them to a gateway over Wi-Fi HaLow. The goal is to run the node outdoors on solar and battery power, where a wired connection or regular Wi-Fi would be difficult to use.
+This is a computer engineering capstone project at the University of Scranton.Its a remote sensor node that collects magnetic field and temperature readings and sends them to a gateway over Wi-Fi HaLow. The goal is to run the node outdoors on solar and battery power, where a wired connection or regular Wi-Fi would be difficult to use.
 
-The project is still in progress. We've gotten the sensors reading and established communication between the two devices, with the gateway receiving the same values that the sensor node sends. Right now, we're working on timekeeping and reliability before moving into outdoor range and power testing.
+The project is still in progress. Its got sensors reading and established communication between the two devices, with the gateway receiving the same values that the sensor node sends. Right now, current work is on timekeeping and reliability before moving into outdoor range and power testing.
+
 How it works
 The remote node uses a XIAO ESP32S3 to read an RM3100 magnetometer and an MCP9808 temperature sensor over I²C. The ESP32 communicates with the HaLow HAT over SPI, connects to the gateway's access point, and sends the readings as JSON over UDP. The gateway prints the received data to its serial monitor.
 
-The current loop takes a reading, sends it, and waits five seconds before starting again. That delay is for bench testing. We're considering sampling once a minute and sending a batch every ten minutes once storage and recovery are in place.
+The current loop takes a reading, sends it, and waits five seconds before starting again. That delay is for bench testing. 
 Hardware
 The setup uses two XIAO ESP32S3 boards and two Seeed Wi-Fi HaLow HATs with MM6108-based FGH100M-H modules. The remote node also has:
 - An RM3100 magnetometer for three-axis magnetic readings.
@@ -78,4 +79,3 @@ What's next
 - Separate sensor sampling from batch uploads.
 - Add gateway forwarding and complete the outdoor power system.
 - Test range, packet loss, throughput, latency, and power consumption.
-We're aiming for a direct link of about 3 km through a vegetated area. That is a design target; outdoor range and battery runtime still need to be measured.
