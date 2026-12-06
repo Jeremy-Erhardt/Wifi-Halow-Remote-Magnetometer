@@ -14,7 +14,43 @@ static uint8_t bcd_to_decimal(uint8_t value)
 {
     return ((value >> 4) * 10) + (value & 0x0F);
 }
+static uint8_t decimal_to_bcd(uint8_t value)
+{
+    return ((value / 10) << 4) | (value % 10);
+}
 
+esp_err_t rtc_set_time(void)
+{
+    // EXAMPLE: December 2, 2026, 18:30:00 UTC
+    // Change these values before flashing.
+    uint8_t data[] = {
+        0x00,                   // Starting register
+        decimal_to_bcd(0),       // Seconds
+        decimal_to_bcd(56),      // Minutes
+        decimal_to_bcd(00),      // Hours (24-hour format)
+        4,                      // Wednesday (Sunday = 1)
+        decimal_to_bcd(2),       // Day of month
+        decimal_to_bcd(12),      // Month
+        decimal_to_bcd(26)       // Year: 2026
+    };
+
+    esp_err_t err = i2c_master_transmit(
+        rtc_handle, data, sizeof(data), 1000);
+    if (err != ESP_OK)
+        return err;
+
+    uint8_t reg = 0x0F;
+    uint8_t status;
+
+    err = i2c_master_transmit_receive(
+        rtc_handle, &reg, 1, &status, 1, 1000);
+    if (err != ESP_OK)
+        return err;
+
+    uint8_t clear_flag[] = {0x0F, status & 0x7F};
+    return i2c_master_transmit(
+        rtc_handle, clear_flag, sizeof(clear_flag), 1000);
+}
 esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle)
 {
     // Configure DS3231 on existing I2C bus
@@ -52,7 +88,7 @@ esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle)
     if (status & 0x80)
     {
         ESP_LOGE(TAG, "RTC time is invalid");
-        return ESP_ERR_INVALID_STATE;
+        //return ESP_ERR_INVALID_STATE;
     }
 
     // Read all seven time registers

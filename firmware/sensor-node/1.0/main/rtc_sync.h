@@ -8,5 +8,5 @@
 #define RTC_ADDR 0x68
 
 esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle);
-
+esp_err_t rtc_set_time(void);
 #endif

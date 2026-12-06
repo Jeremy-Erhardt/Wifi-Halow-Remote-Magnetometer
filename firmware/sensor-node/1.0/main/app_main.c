@@ -54,11 +54,11 @@ void app_main(void)
     float temperature;
     i2c_master_bus_handle_t i2c_bus = init_i2c();
     esp_err_t rtc_err = rtc_boot_sync(i2c_bus);
-
-if (rtc_err != ESP_OK)
-{
-    ESP_LOGE("MAIN", "RTC synchronization failed");
-}
+    
+    if (rtc_err != ESP_OK)
+    {
+        ESP_LOGE("MAIN", "RTC synchronization failed");
+    }
     init_sensor_devices(i2c_bus);
     halow_init();
 
