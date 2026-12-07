@@ -53,12 +53,38 @@ void app_main(void)
     int32_t z;
     float temperature;
     i2c_master_bus_handle_t i2c_bus = init_i2c();
+    bool timeValid = false;
+
+
+
+    // WORK IN PROGRESS
+    if(rtc_get_valid(&timeValid))
+    {
+        settimeofday(rtc_get_time())
+    }
+
+
+
+    
+    /*
+    
+    Time setup
+
+    ON INITIAL BOOT:
+    CHECK IF RTC IS TRUSTWORTHY
+        TRUE: SYNC SYSTEM WITH RTC, REQUEST UTC FROM GATEWAY FOR COMPARISON
+        FALSE: REQUEST UTC FROM GATEWAY(IF NC - DEFAULT TIME)
+    
+    EVERY 
+    */
+
     esp_err_t rtc_err = rtc_boot_sync(i2c_bus);
     
     if (rtc_err != ESP_OK)
     {
         ESP_LOGE("MAIN", "RTC synchronization failed");
     }
+    
     init_sensor_devices(i2c_bus);
     halow_init();
 

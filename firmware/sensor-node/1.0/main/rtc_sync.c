@@ -19,37 +19,67 @@ static uint8_t decimal_to_bcd(uint8_t value)
     return ((value / 10) << 4) | (value % 10);
 }
 
-esp_err_t rtc_set_time(void)
+esp_err_t rtc_set_time(time_t unix_seconds)
 {
-    // EXAMPLE: December 2, 2026, 18:30:00 UTC
-    // Change these values before flashing.
+    struct tm utc;
+
+    gmtime_r(&unix_seconds, &utc)
     uint8_t data[] = {
         0x00,                   // Starting register
-        decimal_to_bcd(0),       // Seconds
-        decimal_to_bcd(56),      // Minutes
-        decimal_to_bcd(00),      // Hours (24-hour format)
-        4,                      // Wednesday (Sunday = 1)
-        decimal_to_bcd(2),       // Day of month
-        decimal_to_bcd(12),      // Month
-        decimal_to_bcd(26)       // Year: 2026
+        decimal_to_bcd(utc.tm_sec),       // Seconds
+        decimal_to_bcd(utc.tm_min),      // Minutes
+        decimal_to_bcd(utc.tm_hour),      // Hours (24-hour format)
+        decimal_to_bcd(utc.tm_wday),                      // Wednesday (Sunday = 1)
+        decimal_to_bcd(utc.tm_mday),       // Day of month
+        decimal_to_bcd(utc.tm_mon +1),      // Month
+        decimal_to_bcd(utc.tm_year +1900)       // Year: 2026
     };
 
-    esp_err_t err = i2c_master_transmit(
-        rtc_handle, data, sizeof(data), 1000);
+    esp_err_t err = i2c_write_register(rtc_handle, data, sizeof(data), 1000);
     if (err != ESP_OK)
         return err;
 
+
+
+    /*
+        Gets the value of the control register, 0x0F
+    */
     uint8_t reg = 0x0F;
     uint8_t status;
-
-    err = i2c_master_transmit_receive(
-        rtc_handle, &reg, 1, &status, 1, 1000);
+    err = i2c_master_transmit_receive(rtc_handle, &reg, 1, &status, 1, 1000);
     if (err != ESP_OK)
         return err;
 
+
+
+    /*
+        Validates the RTC Clock by turning the MSB in register 0x0F to 0
+    */
     uint8_t clear_flag[] = {0x0F, status & 0x7F};
-    return i2c_master_transmit(
-        rtc_handle, clear_flag, sizeof(clear_flag), 1000);
+    return i2c_master_transmit(rtc_handle, clear_flag, sizeof(clear_flag), 1000);
+
+
+
+
+}
+esp_err_t rtc_get_valid(bool *valid)
+{
+    /*
+        Gets the value of the control status register, 0x0F
+    */
+    uint8_t reg = 0x0F;
+    uint8_t status;
+    err = i2c_master_transmit_receive(rtc_handle, &reg, 1, &status, 1, 1000);
+    if (err != ESP_OK)
+        return err;
+    if(status & 0x80)
+    {
+        *valid = false;
+    }
+    else
+        *valid = true;
+    
+    return ESP_OK;
 }
 esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle)
 {
@@ -81,6 +111,16 @@ esp_err_t rtc_boot_sync(i2c_master_bus_handle_t bus_handle)
         1,
         1000
     );
+    // char bits[9];
+
+    // for (int i = 0; i < 8; i++)
+    // {
+    //     bits[i] = (status & (1U << (7 - i))) ? '1' : '0';
+    // }
+
+    // bits[8] = '\0';
+
+    // ESP_LOGI(TAG, "Status: 0x%02X | Bits: %s", (unsigned)status, bits);
 
     if (err != ESP_OK)
         return err;

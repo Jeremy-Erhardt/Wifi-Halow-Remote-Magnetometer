@@ -63,7 +63,7 @@ esp_err_t i2c_write_register(
 }
 
 // ========================================
-// GENERIC I2C REGISTER READ
+// GENERIC I2C REGISTER READ / WITH SELECTION
 // ========================================
 
 esp_err_t i2c_read_register(
